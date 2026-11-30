@@ -69,7 +69,6 @@ const Admission = lazyPage(() => import('./pages/Admission.jsx'))
 const ParayanamPooja = lazyPage(() => import('./pages/ParayanamPooja.jsx'))
 const Gallery = lazyPage(() => import('./pages/Gallery.jsx'))
 const Contact = lazyPage(() => import('./pages/Contact.jsx'))
-const ThankYou = lazyPage(() => import('./pages/ThankYou.jsx'))
 const Privacy = lazyPage(() => import('./pages/Privacy.jsx'))
 const NotFound = lazyPage(() => import('./pages/NotFound.jsx'))
 
@@ -86,11 +85,10 @@ export const routes = [
       { path: 'parayanam-pooja', element: <ParayanamPooja /> },
       { path: 'gallery', element: <Gallery /> },
       { path: 'contact', element: <Contact /> },
-      { path: 'thank-you', element: <ThankYou /> },
       { path: 'privacy', element: <Privacy /> },
       { path: '*', element: <NotFound /> },
     ],
   },
 ]
 
-export const sitemapRoutes = ['/', '/about', '/gurukulam', '/admission', '/parayanam-pooja', '/gallery', '/contact', '/thank-you', '/privacy']
+export const sitemapRoutes = ['/', '/about', '/gurukulam', '/admission', '/parayanam-pooja', '/gallery', '/contact', '/privacy']

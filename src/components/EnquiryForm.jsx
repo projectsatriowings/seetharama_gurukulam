@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { Send, MessageCircle, Lock, Loader2, Sparkles, AlertCircle } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Send, MessageCircle, Lock, Loader2, Sparkles, AlertCircle, CheckCircle2, X } from 'lucide-react'
 import { buildEnquiryWhatsAppMessage, whatsappLink } from '../utils/whatsapp.js'
 import FormField, { inputCls } from './FormField.jsx'
 
@@ -83,12 +82,19 @@ function Field({ field, register, errors }) {
 }
 
 export default function EnquiryForm({ formName, subject, fields, whatsappLabel, externalValues }) {
-  const { register, handleSubmit, watch, setValue, formState: { errors } } = useForm({ mode: 'onTouched' })
+  const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = useForm({ mode: 'onTouched' })
   const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
-  const navigate = useNavigate()
+  const [showToast, setShowToast] = useState(false)
+  const toastTimerRef = useRef(null)
   const values = watch()
   const key = import.meta.env.VITE_WEB3FORMS_KEY
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     if (!externalValues) return
@@ -99,42 +105,74 @@ export default function EnquiryForm({ formName, subject, fields, whatsappLabel, 
     })
   }, [externalValues, setValue])
 
+  const handleSuccess = () => {
+    setStatus('success')
+    setShowToast(true)
+    reset()
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current)
+    toastTimerRef.current = setTimeout(() => {
+      setShowToast(false)
+      setStatus('idle')
+    }, 6000)
+  }
+
   const targetEmail = 'vedicgurukulam@gmail.com'
+  const FORMSUBMIT_TOKEN = 'de8163cf0c228ea9232eaeddb49dc25a'
 
   const onSubmit = async (data) => {
     if (data.website) return
     setStatus('loading')
     try {
+      // 1. Try internal backend API endpoint with full branding & nodemailer SMTP
+      try {
+        const apiRes = await fetch('/api/send-enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            subject,
+            formName,
+            ...data,
+          }),
+        })
+        if (apiRes.ok) {
+          handleSuccess()
+          return
+        }
+      } catch {
+        // Fall back to direct form provider if running without local API
+      }
+
+      // 2. Direct submission via Web3Forms if key is provided
       if (key) {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             access_key: key,
-            subject,
+            subject: subject || formName,
             to: targetEmail,
-            from_name: 'Seetharama Gurukulam Website',
+            from_name: 'Sri Seetharama Gurukulam Trust',
             ...data,
             website: undefined,
             botcheck: false,
           }),
         })
-        const json = await res.json()
+        const json = await res.json().catch(() => ({}))
         if (json.success) {
-          navigate('/thank-you')
+          handleSuccess()
           return
         }
       }
 
-      // Direct email routing to vedicgurukulam@gmail.com via FormSubmit
-      const res = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+      // 3. Fallback: FormSubmit with verified token to avoid spam
+      const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_TOKEN}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: subject || 'New Enquiry from Sri Seetharama Gurukulam Website',
+          _subject: `[Sri Seetharama Gurukulam] ${subject || formName} - ${data.name || 'Devotee'}`,
           _replyto: data.email,
           _template: 'table',
           _captcha: 'false',
@@ -144,9 +182,9 @@ export default function EnquiryForm({ formName, subject, fields, whatsappLabel, 
         }),
       })
 
-      const json = await res.json()
+      const json = await res.json().catch(() => ({}))
       if (json.success === 'true' || json.success === true || res.ok) {
-        navigate('/thank-you')
+        handleSuccess()
       } else {
         throw new Error(json.message || 'Submission failed')
       }
@@ -304,6 +342,41 @@ export default function EnquiryForm({ formName, subject, fields, whatsappLabel, 
           .
         </p>
       </div>
+
+      {/* Floating Top-Right Corner Success Notification */}
+      <AnimatePresence>
+        {showToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -24, x: 20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ duration: 0.28, ease: 'easeOut' }}
+            className="fixed top-5 right-5 z-[9999] flex w-[calc(100%-2.5rem)] max-w-md items-start gap-3.5 rounded-2xl border-2 border-emerald-500 bg-white p-4 shadow-2xl shadow-emerald-950/20 sm:w-auto sm:min-w-[360px]"
+            role="alert"
+            aria-live="assertive"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 shadow-2xs">
+              <CheckCircle2 size={22} className="text-emerald-600" />
+            </div>
+            <div className="flex-1 pr-1 text-left">
+              <h4 className="font-serif text-base font-bold text-maroon leading-tight">
+                Enquiry Sent Successfully!
+              </h4>
+              <p className="mt-1 text-xs text-ink-soft leading-relaxed">
+                Thank you for reaching out. Sri Seetharama Gurukulam Trust has received your details and will connect with you shortly.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowToast(false)}
+              className="shrink-0 rounded-lg p-1 text-ink-muted hover:bg-cream hover:text-ink transition"
+              aria-label="Close notification"
+            >
+              <X size={16} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.form>
   )
 }

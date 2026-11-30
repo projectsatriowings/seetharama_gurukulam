@@ -99,26 +99,62 @@ export default function EnquiryForm({ formName, subject, fields, whatsappLabel, 
     })
   }, [externalValues, setValue])
 
+  const targetEmail = 'vedicgurukulam@gmail.com'
+
   const onSubmit = async (data) => {
     if (data.website) return
-    if (!key) {
-      setStatus('error')
-      setErrorMsg('Online submissions are not set up yet (no Web3Forms key). Please use WhatsApp instead — your details are already filled in below.')
-      return
-    }
     setStatus('loading')
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      if (key) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: key,
+            subject,
+            to: targetEmail,
+            from_name: 'Seetharama Gurukulam Website',
+            ...data,
+            website: undefined,
+            botcheck: false,
+          }),
+        })
+        const json = await res.json()
+        if (json.success) {
+          navigate('/thank-you')
+          return
+        }
+      }
+
+      // Direct email routing to vedicgurukulam@gmail.com via FormSubmit
+      const res = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: key, subject, from_name: 'Seetharama Gurukulam Website', ...data, website: undefined, botcheck: false }),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: subject || 'New Enquiry from Sri Seetharama Gurukulam Website',
+          _replyto: data.email,
+          _template: 'table',
+          _captcha: 'false',
+          'Enquiry Type': formName,
+          ...data,
+          website: undefined,
+        }),
       })
+
       const json = await res.json()
-      if (json.success) navigate('/thank-you')
-      else throw new Error(json.message || 'Submission failed')
+      if (json.success === 'true' || json.success === true || res.ok) {
+        navigate('/thank-you')
+      } else {
+        throw new Error(json.message || 'Submission failed')
+      }
     } catch {
       setStatus('error')
-      setErrorMsg('Sorry, something went wrong while sending your enquiry. Please try again, or send it via WhatsApp instead.')
+      setErrorMsg(
+        'Sorry, something went wrong while sending your enquiry. Please try again, or send it directly via WhatsApp below.'
+      )
     }
   }
 

@@ -99,7 +99,7 @@ const prayogaFacets = [
   },
 ]
 
-// Veda Sri Sloga Classes Enquiry Fields
+// Veda Sri Part-Time Veda & Sloga Classes Enquiry Fields
 const vedaSriFields = [
   {
     name: 'name',
@@ -138,33 +138,31 @@ const vedaSriFields = [
     ],
   },
   {
-    name: 'slokaInterest',
-    label: 'Interested Sloga / Stotra Course *',
+    name: 'classType',
+    label: 'Interested Class / Course *',
     type: 'select',
-    placeholder: 'Select course of interest…',
-    rules: { required: 'Please select a course of interest.' },
+    placeholder: 'Select class type…',
+    rules: { required: 'Please select a class type.' },
     options: [
+      'Veda Sri Part-Time Veda Classes',
       'Daily Nitya Slogas & Basic Stotras (Beginners)',
       'Sri Vishnu Sahasranamam & Bhagavad Gita',
       'Sri Lalitha Sahasranamam & Devi Stotras',
       'Aditya Hridayam & Shiva Stutis',
       'Vedic Suktams & Chanting Basics',
-      'All Comprehensive Sloga Classes',
+      'All Comprehensive Veda & Sloga Classes',
     ],
   },
   {
     name: 'preferredBatch',
-    label: 'Preferred Batch Timing *',
+    label: 'Preferred Weekend Batch (Sat & Sun) *',
     type: 'select',
-    placeholder: 'Select preferred timing…',
-    rules: { required: 'Please choose preferred timing.' },
+    placeholder: 'Select batch timing…',
+    rules: { required: 'Please choose preferred batch timing.' },
     options: [
-      'Weekend Morning (Saturday / Sunday)',
-      'Weekend Evening (Saturday / Sunday)',
-      'Weekday Morning (Monday – Friday)',
-      'Weekday Evening (Monday – Friday)',
-      'Online Interactive Batches',
-      'In-Person at Veda Bhavan, Alwarpet',
+      'Saturday & Sunday — Morning 7:00 AM Batch',
+      'Saturday & Sunday — Morning 9:00 AM Batch',
+      'Flexible / Either Batch (7:00 AM or 9:00 AM)',
     ],
   },
   {
@@ -463,20 +461,21 @@ export default function ParayanamPooja() {
               <Reveal>
                 <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-gold-soft">
                   <Sparkles size={14} className="text-saffron animate-pulse" aria-hidden="true" />
-                  <span>॥ वेद श्री ॥ · Sloga Classes</span>
+                  <span>॥ वेद श्री ॥ · Part-Time Veda &amp; Sloka Classes</span>
                 </div>
 
                 <h2
                   id="veda-sri-heading"
                   className="mt-4 font-serif text-3xl font-bold text-ivory sm:text-4xl lg:text-[40px] leading-tight"
                 >
-                  Veda Sri Sloga Classes Enquiry
+                  Veda Sri · Part-Time Veda &amp; Sloga Classes
                 </h2>
 
                 <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-cream/90">
-                  Veda Sri conducts dedicated devotional Sloga and Stotra classes for children,
-                  youth, and adults—fostering authentic Sanskrit pronunciation, Swara fidelity,
-                  and deep spiritual discipline under traditional Guru-Shishya guidance.
+                  Veda Sri conducts dedicated weekend part-time Veda and Sloga classes on Saturdays
+                  and Sundays with two dedicated morning batches (7:00 AM and 9:00 AM) at Veda Bhavan,
+                  Alwarpet. Open to children, youth, and adults to learn authentic Krishna Yajur Veda
+                  and sacred stotras with correct Swara intonation under revered Ganapatigals.
                 </p>
 
                 {/* Key Sloga Class Highlights */}
@@ -484,9 +483,9 @@ export default function ParayanamPooja() {
                   <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
                     <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-sm font-bold text-ivory">Batches for All Age Groups</h4>
+                      <h4 className="text-sm font-bold text-ivory">2 Morning Weekend Batches (7 AM &amp; 9 AM)</h4>
                       <p className="text-xs text-cream/80">
-                        Structured learning modules for children (from age 5), students, working professionals, and elders.
+                        Convenient Saturday &amp; Sunday sessions at 7:00 AM and 9:00 AM designed for school students, professionals, and devotees.
                       </p>
                     </div>
                   </div>
@@ -494,9 +493,9 @@ export default function ParayanamPooja() {
                   <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
                     <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-sm font-bold text-ivory">Major Stotras &amp; Sacred Hymns</h4>
+                      <h4 className="text-sm font-bold text-ivory">Part-Time Veda &amp; Sacred Stotras</h4>
                       <p className="text-xs text-cream/80">
-                        Sri Vishnu Sahasranamam, Lalitha Sahasranamam, Bhagavad Gita, Aditya Hridayam, and daily Nitya Slogas.
+                        Krishna Yajur Veda adhyayanam, Sri Vishnu Sahasranamam, Lalitha Sahasranamam, Bhagavad Gita, and daily Nitya Slogas.
                       </p>
                     </div>
                   </div>
@@ -506,7 +505,7 @@ export default function ParayanamPooja() {
                     <div>
                       <h4 className="text-sm font-bold text-ivory">Akshara Shuddhi &amp; Oral Pedagogy</h4>
                       <p className="text-xs text-cream/80">
-                        Ear-to-ear recitation ensuring pristine phonetic accuracy, syllable stress, and devotional meaning.
+                        Traditional ear-to-ear recitation ensuring pristine phonetic accuracy, syllable stress, and devotional meaning.
                       </p>
                     </div>
                   </div>
@@ -549,9 +548,9 @@ export default function ParayanamPooja() {
             <div className="lg:col-span-7 w-full min-w-0 max-w-full">
               <Reveal delay={0.12}>
                 <EnquiryForm
-                  formName="Veda Sri · Sloga Classes Enquiry"
-                  subject="New Veda Sri Sloga Classes Enquiry"
-                  whatsappLabel="Veda Sri Sloga Classes"
+                  formName="Veda Sri · Part-Time Veda & Sloga Classes Enquiry"
+                  subject="New Veda Sri Part-Time Veda & Sloga Classes Enquiry"
+                  whatsappLabel="Veda Sri Part-Time Veda & Sloga Classes"
                   fields={vedaSriFields}
                 />
               </Reveal>

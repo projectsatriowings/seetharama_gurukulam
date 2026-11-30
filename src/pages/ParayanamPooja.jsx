@@ -20,6 +20,7 @@ import {
 import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SEO from '../components/SEO.jsx'
+import EnquiryForm, { emailRules, phoneRules } from '../components/EnquiryForm.jsx'
 import { site } from '../data/site.js'
 import { vedaPatshala } from '../data/vedaPatshala.js'
 import { whatsappLink } from '../utils/whatsapp.js'
@@ -95,6 +96,83 @@ const prayogaFacets = [
     description:
       'Preparing disciplined Vedic scholars who serve devotees and society with authentic, uncompromising traditional rites.',
     icon: Award,
+  },
+]
+
+// Veda Sri Sloga Classes Enquiry Fields
+const vedaSriFields = [
+  {
+    name: 'name',
+    label: 'Student / Devotee Full Name *',
+    placeholder: 'Sri / Smt / Kum…',
+    rules: { required: 'Please enter your name.' },
+  },
+  {
+    name: 'phone',
+    label: 'WhatsApp / Mobile Number *',
+    type: 'tel',
+    autoComplete: 'tel',
+    placeholder: '10-digit mobile number',
+    rules: phoneRules,
+  },
+  {
+    name: 'email',
+    label: 'Email Address *',
+    type: 'email',
+    autoComplete: 'email',
+    placeholder: 'name@example.com',
+    rules: emailRules,
+  },
+  {
+    name: 'ageGroup',
+    label: 'Student Age Group / Category *',
+    type: 'select',
+    placeholder: 'Select category…',
+    rules: { required: 'Please select an age group.' },
+    options: [
+      'Children (Age 5 - 12)',
+      'Youth & Students (Age 13 - 22)',
+      'Adults (Men & Women)',
+      'Seniors / Elders',
+      'Family / Parent & Child',
+    ],
+  },
+  {
+    name: 'slokaInterest',
+    label: 'Interested Sloga / Stotra Course *',
+    type: 'select',
+    placeholder: 'Select course of interest…',
+    rules: { required: 'Please select a course of interest.' },
+    options: [
+      'Daily Nitya Slogas & Basic Stotras (Beginners)',
+      'Sri Vishnu Sahasranamam & Bhagavad Gita',
+      'Sri Lalitha Sahasranamam & Devi Stotras',
+      'Aditya Hridayam & Shiva Stutis',
+      'Vedic Suktams & Chanting Basics',
+      'All Comprehensive Sloga Classes',
+    ],
+  },
+  {
+    name: 'preferredBatch',
+    label: 'Preferred Batch Timing *',
+    type: 'select',
+    placeholder: 'Select preferred timing…',
+    rules: { required: 'Please choose preferred timing.' },
+    options: [
+      'Weekend Morning (Saturday / Sunday)',
+      'Weekend Evening (Saturday / Sunday)',
+      'Weekday Morning (Monday – Friday)',
+      'Weekday Evening (Monday – Friday)',
+      'Online Interactive Batches',
+      'In-Person at Veda Bhavan, Alwarpet',
+    ],
+  },
+  {
+    name: 'message',
+    label: 'Prior Chanting Experience / Specific Requests',
+    type: 'textarea',
+    full: true,
+    placeholder: 'Mention prior chanting experience, script preference (Sanskrit / Tamil / English), or questions…',
   },
 ]
 
@@ -362,71 +440,122 @@ export default function ParayanamPooja() {
         </div>
       </section>
 
-      {/* ── 4. DIRECT CONNECTION & INQUIRIES (Zero Duplicate Form) ── */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-maroon via-maroon-dark to-maroon py-16 sm:py-20 text-cream">
-        <div className="pattern-kolam absolute inset-0 opacity-[0.1]" aria-hidden="true" />
+      {/* ── 4. VEDA SRI — SLOGA CLASSES ENQUIRY FORM ── */}
+      <section
+        id="veda-sri-enquiry"
+        aria-labelledby="veda-sri-heading"
+        className="relative overflow-hidden bg-gradient-to-b from-[#250606] via-maroon to-[#250606] py-16 sm:py-20 lg:py-24 text-cream border-t border-gold/30"
+      >
+        <div className="pattern-kolam absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-saffron/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-40 bottom-1/4 h-96 w-96 rounded-full bg-gold/15 blur-3xl"
+          aria-hidden="true"
+        />
+
         <div className="site-container relative z-10">
-          <div className="mx-auto max-w-3xl text-center">
-            <Reveal>
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.24em] text-gold-soft">
-                <Sparkles size={14} className="text-saffron animate-pulse" aria-hidden="true" />
-                <span>Devotee Connection &amp; Inquiries</span>
-              </div>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 items-start w-full min-w-0 max-w-full">
+            {/* Left Column: Veda Sri Sloga Classes Context & Highlights (5 cols) */}
+            <div className="lg:col-span-5 w-full min-w-0 max-w-full">
+              <Reveal>
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-gold-soft">
+                  <Sparkles size={14} className="text-saffron animate-pulse" aria-hidden="true" />
+                  <span>॥ वेद श्री ॥ · Sloga Classes</span>
+                </div>
 
-              <h2 className="mt-4 font-serif text-3xl font-bold text-ivory sm:text-4xl lg:text-[42px] leading-tight">
-                Connect Regarding Prayoga &amp; Studies
-              </h2>
-
-              <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-cream/90 max-w-2xl mx-auto">
-                Devotees, patrons, and well-wishers seeking guidance regarding Prayoga training, traditional observances, or wishing to support our Vedic education mission are invited to connect directly with the Trust administrators.
-              </p>
-
-              {/* Verified Contact Details Badges */}
-              <div className="mt-8 flex flex-wrap justify-center gap-3 text-xs font-semibold">
-                <a
-                  href={`tel:${site.phoneTel}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/25 px-4 py-2 text-gold-soft hover:text-ivory hover:border-gold transition"
+                <h2
+                  id="veda-sri-heading"
+                  className="mt-4 font-serif text-3xl font-bold text-ivory sm:text-4xl lg:text-[40px] leading-tight"
                 >
-                  <Phone size={14} className="text-saffron" />
-                  <span>Telephone: {site.phoneDisplay}</span>
-                </a>
+                  Veda Sri Sloga Classes Enquiry
+                </h2>
 
-                <a
-                  href={`mailto:${site.email}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/25 px-4 py-2 text-gold-soft hover:text-ivory hover:border-gold transition"
-                >
-                  <Mail size={14} className="text-saffron" />
-                  <span>{site.email}</span>
-                </a>
+                <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-cream/90">
+                  Veda Sri conducts dedicated devotional Sloga and Stotra classes for children,
+                  youth, and adults—fostering authentic Sanskrit pronunciation, Swara fidelity,
+                  and deep spiritual discipline under traditional Guru-Shishya guidance.
+                </p>
 
-                <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-black/25 px-4 py-2 text-gold-soft">
-                  <MapPin size={14} className="text-saffron" />
-                  <span>Veda Bhavan, Alwarpet</span>
-                </span>
-              </div>
+                {/* Key Sloga Class Highlights */}
+                <div className="mt-8 space-y-3.5">
+                  <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
+                    <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-bold text-ivory">Batches for All Age Groups</h4>
+                      <p className="text-xs text-cream/80">
+                        Structured learning modules for children (from age 5), students, working professionals, and elders.
+                      </p>
+                    </div>
+                  </div>
 
-              {/* Action Buttons */}
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
-                <a
-                  href={contactWhatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-saffron px-6 py-3.5 font-sans text-sm font-bold text-maroon-dark shadow-md transition-all duration-300 hover:bg-[#f0a64a] hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ivory"
-                >
-                  <MessageCircle size={17} className="text-maroon-dark" />
-                  <span>Chat on WhatsApp</span>
-                  <ArrowRight
-                    size={15}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </a>
-              </div>
+                  <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
+                    <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-bold text-ivory">Major Stotras &amp; Sacred Hymns</h4>
+                      <p className="text-xs text-cream/80">
+                        Sri Vishnu Sahasranamam, Lalitha Sahasranamam, Bhagavad Gita, Aditya Hridayam, and daily Nitya Slogas.
+                      </p>
+                    </div>
+                  </div>
 
-              {/* 80-G Tax Notice */}
-              <p className="mt-8 text-xs text-gold-soft/80">
-                Contributions to Seetha Rama Gurukulam Trust are eligible for tax exemption under Section 80-G of the Income Tax Act.
-              </p>
-            </Reveal>
+                  <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
+                    <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-sm font-bold text-ivory">Akshara Shuddhi &amp; Oral Pedagogy</h4>
+                      <p className="text-xs text-cream/80">
+                        Ear-to-ear recitation ensuring pristine phonetic accuracy, syllable stress, and devotional meaning.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Direct Contact & Tax Exemption */}
+                <div className="mt-8 pt-6 border-t border-gold/30">
+                  <p className="text-xs font-bold uppercase tracking-wider text-gold-soft">
+                    Direct Gurukulam Assistance:
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
+                    <a
+                      href={`tel:${site.phoneTel}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/30 px-3.5 py-1.5 text-gold-soft hover:text-ivory hover:border-gold transition"
+                    >
+                      <Phone size={13} className="text-saffron" />
+                      <span>{site.phoneDisplay}</span>
+                    </a>
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/30 px-3.5 py-1.5 text-gold-soft hover:text-ivory hover:border-gold transition"
+                    >
+                      <Mail size={13} className="text-saffron" />
+                      <span>{site.email}</span>
+                    </a>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-black/30 px-3.5 py-1.5 text-gold-soft">
+                      <MapPin size={13} className="text-saffron" />
+                      <span>Veda Bhavan, Alwarpet</span>
+                    </span>
+                  </div>
+
+                  <p className="mt-6 text-[11px] text-cream/70">
+                    Contributions to Seetha Rama Gurukulam Trust are eligible for tax exemption under Section 80-G of the Income Tax Act.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Right Column: Veda Sri Sloga Classes Enquiry Form (7 cols) */}
+            <div className="lg:col-span-7 w-full min-w-0 max-w-full">
+              <Reveal delay={0.12}>
+                <EnquiryForm
+                  formName="Veda Sri · Sloga Classes Enquiry"
+                  subject="New Veda Sri Sloga Classes Enquiry"
+                  whatsappLabel="Veda Sri Sloga Classes"
+                  fields={vedaSriFields}
+                />
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>

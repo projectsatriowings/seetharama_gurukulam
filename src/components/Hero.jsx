@@ -3,42 +3,47 @@ import { ArrowRight, Sparkles } from 'lucide-react'
 import Button from './Button.jsx'
 
 // Authentic Gurukulam photography for the 3D coverflow showcase
-// User requested: pure image cards with NO words/text on them
+// User requested: landscape layout with new authentic photos from public/photos/images
 const galleryCards = [
   {
     id: 'c1',
-    src: '/hero/slide-2.jpg',
-    alt: 'Traditional oral Vedic education at Sri Seetharama Gurukulam',
+    src: '/photos/grand-assembly-vedic-scholars.jpg',
+    alt: 'Grand Assembly of Vedic Scholars, Ganapatigals and Vidyarthis',
   },
   {
     id: 'c2',
-    src: '/hero/slide-1.jpg',
-    alt: 'Krishna Yajur Veda adhyayanam session',
+    src: '/photos/vedic-ceremony-ganapatigals.jpg',
+    alt: 'Sacred Vedic Ceremony and Ganapatigals Observance',
   },
   {
     id: 'c3',
-    src: '/photos/acharya-srikrishna-ganapatigal.jpg',
-    alt: 'Brahmasri R. Srikrishna Ganapatigal carrying forward the work',
+    src: '/photos/gurukulam-terrace-adhyayanam.jpg',
+    alt: 'Traditional Guru-Shishya Terrace Adhyayanam with Vyasapeeth',
   },
   {
     id: 'c4',
-    src: '/photos/acharya-teaching-session.jpg',
-    alt: 'Acharya conducting sacred teaching session',
+    src: '/photos/rishabha-vahanam-utsavam-temple.jpg',
+    alt: 'Temple Utsavam before Sri Rishabha Vahanam',
   },
   {
     id: 'c5',
-    src: '/photos/gurukulam-courtyard-vidyarthis.jpg',
-    alt: 'Vidyarthis gathered in the Gurukulam courtyard',
+    src: '/photos/acharya-srikrishna-assembly-address.jpg',
+    alt: 'Brahmasri R. Srikrishna Ganapatigal Addressing Auspicious Assembly',
   },
   {
     id: 'c6',
-    src: '/hero/slide-3.jpg',
-    alt: 'Vedic recitation and swara intonation practice',
+    src: '/photos/gurukulam-vidyarthis-elders-group.jpg',
+    alt: 'Teachers, Devotees and Vidyarthis Congregation',
   },
   {
     id: 'c7',
-    src: '/photos/vidyarthis-temple-visit.jpg',
-    alt: 'Vidyarthis and elders on sacred temple visit',
+    src: '/photos/acharya-vidyarthis-classroom-hall.jpg',
+    alt: 'Acharya and Vidyarthis in the Patasala Adhyayanam Hall',
+  },
+  {
+    id: 'c8',
+    src: '/photos/vaithika-sri-pandits-gathering.jpg',
+    alt: 'Vaithika Sri Scholars Gathering at Veda Bhavan, Alwarpet',
   },
 ]
 
@@ -99,14 +104,14 @@ export default function Hero({
     return diff
   }
 
-  // 3D Coverflow geometry matching Image 1
+  // 3D Coverflow geometry optimized for landscape photography
   const getCardTransform = (diff) => {
     if (diff === 0) {
       return {
         xPercent: 0,
-        scale: 1.06,
+        scale: 1.05,
         rotateY: 0,
-        zOffset: 45,
+        zOffset: 40,
         zIndex: 30,
         opacity: 1,
         boxShadow:
@@ -116,9 +121,9 @@ export default function Hero({
       }
     } else if (diff === -1) {
       return {
-        xPercent: -58,
-        scale: 0.86,
-        rotateY: -26,
+        xPercent: -54,
+        scale: 0.85,
+        rotateY: -22,
         zOffset: -20,
         zIndex: 20,
         opacity: 0.88,
@@ -128,9 +133,9 @@ export default function Hero({
       }
     } else if (diff === 1) {
       return {
-        xPercent: 58,
-        scale: 0.86,
-        rotateY: 26,
+        xPercent: 54,
+        scale: 0.85,
+        rotateY: 22,
         zOffset: -20,
         zIndex: 20,
         opacity: 0.88,
@@ -140,24 +145,24 @@ export default function Hero({
       }
     } else if (diff === -2) {
       return {
-        xPercent: -100,
-        scale: 0.72,
-        rotateY: -36,
+        xPercent: -95,
+        scale: 0.70,
+        rotateY: -32,
         zOffset: -70,
         zIndex: 10,
-        opacity: 0.52,
+        opacity: 0.45,
         boxShadow: '0 10px 22px -6px rgba(43, 26, 20, 0.14)',
         cursor: 'pointer',
         isClickable: true,
       }
     } else if (diff === 2) {
       return {
-        xPercent: 100,
-        scale: 0.72,
-        rotateY: 36,
+        xPercent: 95,
+        scale: 0.70,
+        rotateY: 32,
         zOffset: -70,
         zIndex: 10,
-        opacity: 0.52,
+        opacity: 0.45,
         boxShadow: '0 10px 22px -6px rgba(43, 26, 20, 0.14)',
         cursor: 'pointer',
         isClickable: true,
@@ -166,8 +171,8 @@ export default function Hero({
       const sign = diff < 0 ? -1 : 1
       return {
         xPercent: sign * 135,
-        scale: 0.56,
-        rotateY: sign * 45,
+        scale: 0.55,
+        rotateY: sign * 40,
         zOffset: -120,
         zIndex: 0,
         opacity: 0,
@@ -496,11 +501,11 @@ export default function Hero({
                 </span>
               </div>
 
-              {/* 3D Coverflow Cards Stage */}
+              {/* 3D Coverflow Cards Stage - Landscape Orientation */}
               <div
-                className="relative h-[310px] xs:h-[340px] sm:h-[390px] lg:h-[420px] w-full overflow-hidden py-3"
+                className="relative h-[240px] xs:h-[270px] sm:h-[320px] lg:h-[340px] xl:h-[365px] w-full overflow-hidden py-3"
                 style={{
-                  perspective: '1100px',
+                  perspective: '1200px',
                   perspectiveOrigin: 'center center',
                 }}
                 onTouchStart={handleTouchStart}
@@ -531,7 +536,7 @@ export default function Hero({
                           setActiveIndex(idx)
                         }
                       }}
-                      className="absolute left-1/2 top-1/2 w-[190px] h-[255px] xs:w-[215px] xs:h-[285px] sm:w-[255px] sm:h-[340px] lg:w-[275px] lg:h-[365px] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] select-none"
+                      className="absolute left-1/2 top-1/2 w-[240px] h-[160px] xs:w-[275px] xs:h-[185px] sm:w-[350px] sm:h-[235px] lg:w-[370px] lg:h-[245px] xl:w-[410px] xl:h-[270px] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] select-none"
                       style={{
                         transform: `translate(-50%, -50%) translateX(${transform.xPercent}%) translateZ(${transform.zOffset}px) rotateY(${transform.rotateY}deg) scale(${transform.scale})`,
                         transformStyle: 'preserve-3d',
@@ -551,10 +556,10 @@ export default function Hero({
                     >
                       {/* White framed card container matching Image 1 (NO words on the card) */}
                       <div
-                        className="h-full w-full rounded-[24px] sm:rounded-[28px] bg-white p-2.5 sm:p-3 border border-gold-soft/60 transition-shadow duration-300"
+                        className="h-full w-full rounded-[20px] sm:rounded-[24px] bg-white p-2 sm:p-2.5 border border-gold-soft/60 transition-shadow duration-300"
                         style={{ boxShadow: transform.boxShadow }}
                       >
-                        <div className="h-full w-full overflow-hidden rounded-[18px] sm:rounded-[22px] bg-cream">
+                        <div className="h-full w-full overflow-hidden rounded-[14px] sm:rounded-[18px] bg-cream">
                           <img
                             src={card.src}
                             alt={card.alt}

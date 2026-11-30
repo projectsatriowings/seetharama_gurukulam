@@ -68,5 +68,82 @@
     "src": "/photos/gurukulam-students-assembly.jpg",
     "caption": "Students Morning Assembly",
     "alt": "Patasala students seated together in morning assembly"
+  },
+  {
+    "id": "g11",
+    "album": "Chanting",
+    "src": "/photos/grand-assembly-vedic-scholars.jpg",
+    "caption": "Grand Assembly of Vedic Scholars & Ganapatigals",
+    "alt": "Historic congregation of Vedic pandits, Ganapatigals and students of Seetha Rama Gurukula Veda Patasala"
+  },
+  {
+    "id": "g12",
+    "album": "Poojas",
+    "src": "/photos/vedic-ceremony-ganapatigals.jpg",
+    "caption": "Sacred Vedic Ceremony & Ganapatigals Assembly",
+    "alt": "Senior Ganapatigals and student seated for sacred Vedic observance at Seetha Rama Gurukulam"
+  },
+  {
+    "id": "g13",
+    "album": "Classes",
+    "src": "/photos/gurukulam-terrace-adhyayanam.jpg",
+    "caption": "Traditional Guru-Shishya Adhyayanam with Vyasapeeth",
+    "alt": "Vidyarthis seated in courtyard with traditional bookstands learning Vedic mantras from Acharya"
+  },
+  {
+    "id": "g14",
+    "album": "Festivals",
+    "src": "/photos/rishabha-vahanam-utsavam-temple.jpg",
+    "caption": "Temple Utsavam at Rishabha Vahanam",
+    "alt": "Acharya and senior vidyarthis participating in sacred temple utsavam before the decorated Rishabha Vahanam"
+  },
+  {
+    "id": "g15",
+    "album": "Classes",
+    "src": "/photos/acharya-srikrishna-assembly-address.jpg",
+    "caption": "Acharya Srikrishna Ganapatigal Addressing Assembly",
+    "alt": "Brahmasri R. Srikrishna Ganapatigal addressing an auspicious gathering with patasala vidyarthis"
+  },
+  {
+    "id": "g16",
+    "album": "Campus",
+    "src": "/photos/gurukulam-vidyarthis-elders-group.jpg",
+    "caption": "Teachers, Devotees & Vidyarthis Congregation",
+    "alt": "Group portrait of senior scholars, elders and patasala vidyarthis in traditional attire"
+  },
+  {
+    "id": "g17",
+    "album": "Classes",
+    "src": "/photos/acharya-vidyarthis-classroom-hall.jpg",
+    "caption": "Acharya & Vidyarthis in the Adhyayanam Hall",
+    "alt": "Acharya Brahmasri R. Srikrishna Ganapatigal seated with senior and junior vidyarthis in the patasala"
+  },
+  {
+    "id": "g18",
+    "album": "Campus",
+    "src": "/photos/gurukulam-family-vidyarthis-gathering.jpg",
+    "caption": "Patasala Gurukulam Pariwar Assembly",
+    "alt": "Patasala family, acharyas and vidyarthis gathered together in traditional residential gurukulam setting"
+  },
+  {
+    "id": "g19",
+    "album": "Chanting",
+    "src": "/photos/vaithika-sri-pandits-gathering.jpg",
+    "caption": "Vaithika Sri Congregation at Alwarpet",
+    "alt": "Vedic scholars and Ganapatigals gathered for spiritual-cultural discourse at Veda Bhavan, Alwarpet"
+  },
+  {
+    "id": "g20",
+    "album": "Excursions",
+    "src": "/photos/gurukulam-transit-excursion.jpg",
+    "caption": "Vidyarthis on City Excursion & Transit",
+    "alt": "Acharya and students of Seetha Rama Gurukulam during a cultural excursion in Chennai"
+  },
+  {
+    "id": "g21",
+    "album": "Festivals",
+    "src": "/photos/gurukulam-navaratri-golu-puja.jpg",
+    "caption": "Sri Seetharama Gurukulam Navaratri Golu Sannidhi",
+    "alt": "Senior students seated before the sacred Navaratri Golu shrine at Sri Seetharama Gurukulam"
   }
 ]

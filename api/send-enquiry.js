@@ -152,17 +152,9 @@ export async function sendEnquiryEmail(data) {
               <tr>
                 <td style="padding:0 28px 24px;text-align:center;">
                   ${
-                    email
-                      ? `<a href="mailto:${email}?subject=Re: ${encodeURIComponent(displaySubject)}"
-                          style="display:inline-block;background-color:#5C1D24;color:#ffffff;text-decoration:none;font-weight:700;font-size:12.5px;padding:11px 22px;border-radius:8px;margin:5px 6px;letter-spacing:0.03em;">
-                          ✉&nbsp; Reply by Email
-                        </a>`
-                      : ''
-                  }
-                  ${
                     cleanPhone
                       ? `<a href="https://wa.me/91${cleanPhone}?text=Namaskaram%2C%20we%20received%20your%20enquiry%20at%20Sri%20Seetharama%20Gurukulam%20Trust.%20How%20may%20we%20assist%20you%3F"
-                          style="display:inline-block;background-color:#25D366;color:#ffffff;text-decoration:none;font-weight:700;font-size:12.5px;padding:11px 22px;border-radius:8px;margin:5px 6px;letter-spacing:0.03em;">
+                          style="display:inline-block;background-color:#25D366;color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:12px 26px;border-radius:8px;margin:5px auto;letter-spacing:0.03em;box-shadow:0 2px 8px rgba(37,211,102,0.25);">
                           💬&nbsp; Open WhatsApp
                         </a>`
                       : ''

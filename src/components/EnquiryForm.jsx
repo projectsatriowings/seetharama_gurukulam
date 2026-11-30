@@ -7,8 +7,13 @@ import { buildEnquiryWhatsAppMessage, whatsappLink } from '../utils/whatsapp.js'
 import FormField, { inputCls } from './FormField.jsx'
 
 export const phoneRules = {
-  required: 'Please enter a phone number.',
-  pattern: { value: /^(?:\+91[\s-]?)?[6-9]\d{9}$/, message: 'Please enter a valid 10-digit Indian mobile number.' },
+  required: 'Please enter a 10-digit mobile number.',
+  pattern: {
+    value: /^[6-9]\d{9}$/,
+    message: 'Please enter a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).',
+  },
+  minLength: { value: 10, message: 'Mobile number must be exactly 10 digits.' },
+  maxLength: { value: 10, message: 'Mobile number cannot exceed 10 digits.' },
 }
 export const emailRules = {
   required: 'Please enter an email address.',
@@ -17,12 +22,26 @@ export const emailRules = {
 
 function Field({ field, register, errors }) {
   const err = errors[field.name]
+  const isTel = field.type === 'tel'
+
+  const registered = register(field.name, {
+    ...(field.rules || {}),
+    ...(isTel
+      ? {
+          onChange: (e) => {
+            const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10)
+            e.target.value = digitsOnly
+          },
+        }
+      : {}),
+  })
+
   const common = {
     id: field.name,
     'aria-invalid': !!err,
     'aria-describedby': err ? `${field.name}-error` : undefined,
     className: inputCls,
-    ...register(field.name, field.rules || {}),
+    ...registered,
   }
   let control
   if (field.type === 'select') {
@@ -45,6 +64,18 @@ function Field({ field, register, errors }) {
         {...common}
         placeholder={field.placeholder || ''}
         autoComplete={field.autoComplete}
+        maxLength={isTel ? 10 : field.maxLength}
+        inputMode={isTel ? 'numeric' : field.inputMode}
+        onInput={
+          isTel
+            ? (e) => {
+                const clean = e.target.value.replace(/\D/g, '').slice(0, 10)
+                if (e.target.value !== clean) {
+                  e.target.value = clean
+                }
+              }
+            : undefined
+        }
       />
     )
   }

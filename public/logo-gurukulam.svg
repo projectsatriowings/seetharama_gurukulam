@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="Sri Seetharama Gurukulam Trust">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B2229"/>
+      <stop offset="100%" stop-color="#5C1D24"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E2A03F"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#E2A03F"/>
+    </linearGradient>
+    <linearGradient id="innerRingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#A07C20"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer circle background -->
+  <circle cx="160" cy="160" r="156" fill="url(#bgGrad)"/>
+
+  <!-- Gold outer border ring -->
+  <circle cx="160" cy="160" r="156" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+
+  <!-- Gold decorative inner ring -->
+  <circle cx="160" cy="160" r="148" fill="none" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
+
+  <!-- Second inner ring -->
+  <circle cx="160" cy="160" r="142" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Central medallion background -->
+  <circle cx="160" cy="118" r="46" fill="#FAF5EC" opacity="0.08"/>
+
+  <!-- Om Symbol (ॐ) - central motif using path -->
+  <!-- Decorative lamp / diya icon using shapes -->
+  <!-- Stylised flame -->
+  <ellipse cx="160" cy="90" rx="6" ry="10" fill="#E2A03F" opacity="0.9" filter="url(#glow)"/>
+  <ellipse cx="160" cy="94" rx="3" ry="6" fill="#FAF5EC" opacity="0.7"/>
+
+  <!-- Diya body -->
+  <path d="M145 108 Q160 103 175 108 L178 118 Q160 123 142 118 Z" fill="#D4AF37"/>
+  <ellipse cx="160" cy="108" rx="15" ry="4.5" fill="#E2A03F"/>
+  <ellipse cx="160" cy="118" rx="17" ry="4" fill="#B8862A" opacity="0.7"/>
+
+  <!-- Decorative mandala rings around lamp -->
+  <circle cx="160" cy="110" r="30" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+  <circle cx="160" cy="110" r="36" fill="none" stroke="#D4AF37" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- 8-petal lotus petals -->
+  <g opacity="0.5">
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(0 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(45 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(90 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(135 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(180 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(225 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(270 160 110)"/>
+    <ellipse cx="160" cy="80" rx="3" ry="8" fill="#D4AF37" transform="rotate(315 160 110)"/>
+  </g>
+
+  <!-- Gold horizontal divider -->
+  <rect x="80" y="148" width="160" height="2" fill="url(#goldGrad)" rx="1"/>
+  <rect x="100" y="152" width="120" height="0.5" fill="#D4AF37" rx="0.5" opacity="0.5"/>
+
+  <!-- Main title: Sri Seetharama Gurukulam -->
+  <text x="160" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="bold" fill="#FAF5EC" text-anchor="middle" letter-spacing="0.5">Sri Seetharama</text>
+  <text x="160" y="198" font-family="Georgia, 'Times New Roman', serif" font-size="17.5" font-weight="bold" fill="#FAF5EC" text-anchor="middle" letter-spacing="0.5">Gurukulam</text>
+
+  <!-- Gold subtitle divider -->
+  <rect x="100" y="207" width="120" height="0.5" fill="#D4AF37" rx="0.5" opacity="0.5"/>
+  <rect x="80" y="210" width="160" height="2" fill="url(#goldGrad)" rx="1"/>
+
+  <!-- Subtitle: TRUST · VEDA PATASALA -->
+  <text x="160" y="228" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" fill="#D4AF37" text-anchor="middle" letter-spacing="2.5" font-weight="600">TRUST · VEDA PATASALA</text>
+
+  <!-- Bottom Sanskrit tagline in Devanagari -->
+  <text x="160" y="246" font-family="Arial Unicode MS, Nirmala UI, sans-serif" font-size="11" fill="#E2A03F" text-anchor="middle" opacity="0.85">॥ कृष्ण यजुर्वेद पाठशाला ॥</text>
+
+  <!-- Circular text: ALWARPET · CHENNAI · ESTD 1996 -->
+  <path id="topArc" d="M 48,160 A 112,112 0 0,1 272,160" fill="none"/>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="10" fill="#D4AF37" letter-spacing="2.5" opacity="0.85">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">ALWARPET · CHENNAI · ESTD. 1996</textPath>
+  </text>
+
+  <!-- Bottom arc text -->
+  <path id="bottomArc" d="M 55,185 A 112,112 0 0,0 265,185" fill="none"/>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="9.5" fill="#D4AF37" letter-spacing="2" opacity="0.75">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">KRISHNA YAJUR VEDA GURUKULA</textPath>
+  </text>
+
+  <!-- Corner ornamental dots -->
+  <circle cx="104" cy="265" r="3" fill="#D4AF37" opacity="0.6"/>
+  <circle cx="160" cy="270" r="4" fill="#D4AF37" opacity="0.7"/>
+  <circle cx="216" cy="265" r="3" fill="#D4AF37" opacity="0.6"/>
+
+  <!-- Small star/asterisk ornaments -->
+  <text x="88" y="262" font-size="10" fill="#D4AF37" opacity="0.7" text-anchor="middle">✦</text>
+  <text x="232" y="262" font-size="10" fill="#D4AF37" opacity="0.7" text-anchor="middle">✦</text>
+
+</svg>

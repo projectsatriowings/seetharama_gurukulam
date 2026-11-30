@@ -7,6 +7,7 @@ import ParayanamPoojaSection from '../components/ParayanamPoojaSection.jsx'
 import SacredTrustAnnouncement from '../components/SacredTrustAnnouncement.jsx'
 import SEO, { orgJsonLd } from '../components/SEO.jsx'
 import VedicTraditionSection from '../components/VedicTraditionSection.jsx'
+import VedaSriPopup from '../components/VedaSriPopup.jsx'
 
 /**
  * Seetharama Gurukulam — Complete Homepage
@@ -22,6 +23,9 @@ export default function Home() {
         path="/"
         jsonLd={orgJsonLd}
       />
+
+      {/* Veda Sri Part-Time Classes Announcement Popup */}
+      <VedaSriPopup />
 
       {/* ─────────────────────────────────────────────────────────────
           PRESERVED SECTION: Editorial Hero (PDF Heading & Content)

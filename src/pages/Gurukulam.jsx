@@ -308,8 +308,8 @@ export default function Gurukulam() {
                   {/* Embedded Photo of Ceremonial Recitation */}
                   <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-xl border border-gold-soft/70 bg-cream">
                     <img
-                      src="/photos/veda-parayanam-recitation.jpg"
-                      alt="Pandits and students performing ceremonial Veda Parayanam"
+                      src="/photos/vedic-ceremony-ganapatigals.jpg"
+                      alt="Senior Ganapatigals and students in sacred Vedic ceremonial Prayoga ritual"
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

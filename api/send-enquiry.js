@@ -4,6 +4,7 @@ import path from 'path'
 
 const DESTINATION_EMAIL = 'vedicgurukulam@gmail.com'
 const SITE_URL = 'https://www.vedicgurukulam.com'
+const LOGO_URL = 'https://raw.githubusercontent.com/projectsatriowings/seetharama_gurukulam/main/public/logo-circle.png'
 
 /**
  * Builds the branded HTML email and sends it via Gmail SMTP
@@ -96,7 +97,7 @@ export async function sendEnquiryEmail(data) {
                   <table border="0" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto 12px;">
                     <tr>
                       <td style="border:3px solid #D4AF37;border-radius:50%;padding:2px;background:#5C1D24;line-height:0;">
-                        <img src="cid:gurukulam_logo"
+                        <img src="${LOGO_URL}"
                           alt="Sri Seetharama Gurukulam Logo"
                           width="76" height="76"
                           style="border-radius:50%;display:block;width:76px;height:76px;object-fit:cover;"
@@ -226,23 +227,6 @@ export async function sendEnquiryEmail(data) {
       socketTimeout: 15000,
     })
 
-    // Find local logo file to attach as CID
-    const logoPaths = [
-      path.resolve(process.cwd(), 'public', 'logo-circle.png'),
-      path.resolve(process.cwd(), 'public', 'favicon.png'),
-    ]
-    const logoPath = logoPaths.find((p) => fs.existsSync(p))
-
-    const attachments = logoPath
-      ? [
-          {
-            filename: 'gurukulam-logo.png',
-            path: logoPath,
-            cid: 'gurukulam_logo',
-          },
-        ]
-      : []
-
     await transporter.sendMail({
       from: `"Sri Seetharama Gurukulam Trust" <${smtpUser}>`,
       to: DESTINATION_EMAIL,
@@ -250,7 +234,6 @@ export async function sendEnquiryEmail(data) {
       subject: displaySubject,
       html: brandedHtml,
       text: plainText,
-      attachments,
       headers: {
         'X-Mailer': 'Sri Seetharama Gurukulam Website Mailer',
         'X-Priority': '3',

@@ -99,7 +99,7 @@ const prayogaFacets = [
   },
 ]
 
-// Veda Sri Part-Time Veda & Sloga Classes Enquiry Fields
+// Veda Sri Part-Time Veda Classes Enquiry Fields
 const vedaSriFields = [
   {
     name: 'name',
@@ -138,25 +138,10 @@ const vedaSriFields = [
     ],
   },
   {
-    name: 'classType',
-    label: 'Interested Class / Course *',
-    type: 'select',
-    placeholder: 'Select class type…',
-    rules: { required: 'Please select a class type.' },
-    options: [
-      'Veda Sri Part-Time Veda Classes',
-      'Daily Nitya Slogas & Basic Stotras (Beginners)',
-      'Sri Vishnu Sahasranamam & Bhagavad Gita',
-      'Sri Lalitha Sahasranamam & Devi Stotras',
-      'Aditya Hridayam & Shiva Stutis',
-      'Vedic Suktams & Chanting Basics',
-      'All Comprehensive Veda & Sloga Classes',
-    ],
-  },
-  {
     name: 'preferredBatch',
     label: 'Preferred Weekend Batch (Sat & Sun) *',
     type: 'select',
+    full: true,
     placeholder: 'Select batch timing…',
     rules: { required: 'Please choose preferred batch timing.' },
     options: [
@@ -438,7 +423,7 @@ export default function ParayanamPooja() {
         </div>
       </section>
 
-      {/* ── 4. VEDA SRI — SLOGA CLASSES ENQUIRY FORM ── */}
+      {/* ── 4. VEDA SRI — PART-TIME VEDA CLASSES ENQUIRY FORM ── */}
       <section
         id="veda-sri-enquiry"
         aria-labelledby="veda-sri-heading"
@@ -456,29 +441,29 @@ export default function ParayanamPooja() {
 
         <div className="site-container relative z-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 items-start w-full min-w-0 max-w-full">
-            {/* Left Column: Veda Sri Sloga Classes Context & Highlights (5 cols) */}
+            {/* Left Column: Veda Sri Part-Time Veda Classes Context & Highlights (5 cols) */}
             <div className="lg:col-span-5 w-full min-w-0 max-w-full">
               <Reveal>
                 <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-gold-soft">
                   <Sparkles size={14} className="text-saffron animate-pulse" aria-hidden="true" />
-                  <span>॥ वेद श्री ॥ · Part-Time Veda &amp; Sloka Classes</span>
+                  <span>॥ वेद श्री ॥ · Part-Time Veda Classes</span>
                 </div>
 
                 <h2
                   id="veda-sri-heading"
                   className="mt-4 font-serif text-3xl font-bold text-ivory sm:text-4xl lg:text-[40px] leading-tight"
                 >
-                  Veda Sri · Part-Time Veda &amp; Sloga Classes
+                  Veda Sri · Part-Time Veda Classes
                 </h2>
 
                 <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-cream/90">
-                  Veda Sri conducts dedicated weekend part-time Veda and Sloga classes on Saturdays
-                  and Sundays with two dedicated morning batches (7:00 AM and 9:00 AM) at Veda Bhavan,
-                  Alwarpet. Open to children, youth, and adults to learn authentic Krishna Yajur Veda
-                  and sacred stotras with correct Swara intonation under revered Ganapatigals.
+                  Veda Sri conducts dedicated weekend part-time Veda classes on Saturdays and
+                  Sundays with two dedicated morning batches (7:00 AM and 9:00 AM) at Veda Bhavan,
+                  Alwarpet. Designed for children, youth, and adults to learn authentic Krishna
+                  Yajur Veda adhyayanam with correct Swara intonation under revered Ganapatigals.
                 </p>
 
-                {/* Key Sloga Class Highlights */}
+                {/* Key Veda Class Highlights */}
                 <div className="mt-8 space-y-3.5">
                   <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
                     <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
@@ -493,9 +478,9 @@ export default function ParayanamPooja() {
                   <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
                     <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-sm font-bold text-ivory">Part-Time Veda &amp; Sacred Stotras</h4>
+                      <h4 className="text-sm font-bold text-ivory">Authentic Krishna Yajur Veda Adhyayanam</h4>
                       <p className="text-xs text-cream/80">
-                        Krishna Yajur Veda adhyayanam, Sri Vishnu Sahasranamam, Lalitha Sahasranamam, Bhagavad Gita, and daily Nitya Slogas.
+                        Structured learning in Krishna Yajur Veda Samhita, sacred mantras, Suktams, and traditional Vedic chanting.
                       </p>
                     </div>
                   </div>
@@ -503,9 +488,9 @@ export default function ParayanamPooja() {
                   <div className="flex items-start gap-3 rounded-xl border border-gold-soft/30 bg-black/25 p-3.5 backdrop-blur-xs">
                     <CheckCircle2 size={18} className="text-saffron shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-sm font-bold text-ivory">Akshara Shuddhi &amp; Oral Pedagogy</h4>
+                      <h4 className="text-sm font-bold text-ivory">Akshara Shuddhi &amp; Swara Precision</h4>
                       <p className="text-xs text-cream/80">
-                        Traditional ear-to-ear recitation ensuring pristine phonetic accuracy, syllable stress, and devotional meaning.
+                        Traditional ear-to-ear recitation (Karna Parampara) ensuring pristine phonetic accuracy, syllable stress, and devotional resonance.
                       </p>
                     </div>
                   </div>
@@ -544,13 +529,13 @@ export default function ParayanamPooja() {
               </Reveal>
             </div>
 
-            {/* Right Column: Veda Sri Sloga Classes Enquiry Form (7 cols) */}
+            {/* Right Column: Veda Sri Part-Time Veda Classes Enquiry Form (7 cols) */}
             <div className="lg:col-span-7 w-full min-w-0 max-w-full">
               <Reveal delay={0.12}>
                 <EnquiryForm
-                  formName="Veda Sri · Part-Time Veda & Sloga Classes Enquiry"
-                  subject="New Veda Sri Part-Time Veda & Sloga Classes Enquiry"
-                  whatsappLabel="Veda Sri Part-Time Veda & Sloga Classes"
+                  formName="Veda Sri · Part-Time Veda Classes Enquiry"
+                  subject="New Veda Sri Part-Time Veda Classes Enquiry"
+                  whatsappLabel="Veda Sri Part-Time Veda Classes"
                   fields={vedaSriFields}
                 />
               </Reveal>
